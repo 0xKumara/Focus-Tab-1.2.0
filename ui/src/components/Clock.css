@@ -1,0 +1,76 @@
+.controls { display:flex; gap:10px }
+.time-heading { margin:6px auto 15px; container-type:inline-size; width:100% }
+.clock-button, .clock-button:hover {
+  margin:auto; padding:0; background:transparent; border:none; box-shadow:none; max-width:100%;
+  color:inherit; border-radius:12px;
+}
+.face {
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  font-weight:570; line-height:1.2; letter-spacing:-.065em; font-variant-numeric:tabular-nums;
+  font-size:min(140px, 23cqi, 20vh);
+}
+.face.with-seconds { font-size:min(124px, 17cqi, 18vh) }
+.readout { white-space:nowrap; display:flex; align-items:baseline }
+.period { font-weight:650; letter-spacing:0; font-size:.23em; margin-left:.45em }
+.analog, .analog.with-seconds { font-size:19px; letter-spacing:.01em; gap:10px; margin:16px auto 6px }
+.analog .period { font-size:.73em }
+svg.dial { width:min(252px, 62cqi, 30vh); height:auto; filter:drop-shadow(0 5px 12px #021c160c) }
+.flip { margin:.22em auto .24em; font-size:min(108px, 23cqi, 16vh); font-weight:620 }
+.flip.with-seconds { font-size:min(96px, 16cqi, 15vh) }
+.flip .readout { gap:.12em; align-items:center }
+.flip .period { margin-left:0; align-self:flex-end; padding-bottom:.35em }
+.tile {
+  position:relative; display:grid; place-items:center; padding-right:.06em;
+  width:1.63em; height:1.45em; overflow:hidden; border-radius:.16em;
+  background:linear-gradient(#223e38 50%,#18312d 50%); color:#f9fffc;
+  box-shadow:0 .035em 0 #0b1916, 0 .08em .14em #0b19161c; perspective:5em;
+}
+.app[data-theme=night] .tile { background:linear-gradient(#324e4a 50%,#284340 50%) }
+.app[data-theme=paper] .tile { background:linear-gradient(#514738 50%,#423829 50%) }
+.tile:last-child { color:var(--accent) }
+.tile::after { content:''; position:absolute; inset:50% 0 auto 0; height:max(.02em,1px); background:#0a1918aa }
+@media (prefers-reduced-motion:no-preference) {
+  .tile > span { animation:turn .24s ease-out }
+  @keyframes turn { from { transform:rotateX(-65deg); opacity:.3 } to { transform:rotateX(0); opacity:1 } }
+}
+.clock-options { display:grid; gap:20px; min-width:0 }
+.clock-preview {
+  container-type:inline-size; display:grid; place-items:center;
+  background:var(--bg); color:var(--ink); border:1px solid var(--edge); border-radius:22px;
+  min-height:180px; padding:12px;
+}
+.clock-preview .dial { width:108px }
+.clock-preview .analog { margin:0; font-size:15px; gap:6px }
+.clock-preview .face.flip { font-size:min(58px, 22cqi) }
+.clock-preview .face.flip.with-seconds { font-size:min(52px, 16cqi) }
+.clock-options fieldset { padding:0; margin:0; border:0; min-width:0 }
+.clock-options legend { font-size:14px; font-weight:600; padding:0; margin-bottom:9px }
+.choices { background:var(--bg); border:1px solid var(--edge); border-radius:15px; display:flex; gap:4px; padding:4px }
+.choices label { position:relative; min-width:0 }
+.settings .choices input[type=radio] {
+  opacity:0; position:absolute; inset:0; margin:0; padding:0; height:100%; width:100%; cursor:pointer;
+}
+.choices span { display:grid; place-items:center; min-height:42px; font-size:14px; border-radius:11px; color:var(--secondary) }
+.choices label:hover span { background:var(--soft) }
+.choices input:checked + span { color:#142e2a; background:var(--accent); font-weight:660 }
+.choices input:focus-visible + span { outline:2px solid var(--track); outline-offset:2px }
+.seconds-row { min-height:34px }
+.seconds-row input { appearance:none; width:44px; height:26px; border-radius:16px; margin:0; background:var(--secondary); cursor:pointer; padding:4px }
+.seconds-row input:checked { background:var(--track) }
+.seconds-row input::before { content:''; display:block; border-radius:50%; background:#fff; width:18px; height:18px }
+.seconds-row input:checked::before { transform:translateX(18px) }
+.restore, .restore:hover { border:0; background:transparent; box-shadow:none; min-height:34px; padding:0; color:var(--secondary); font-size:14px; justify-self:start }
+.restore:hover { color:var(--ink); text-decoration:underline }
+.settings-actions { position:sticky; bottom:0; display:flex; gap:8px; background:var(--surface); padding:14px 0; border-top:1px solid var(--edge) }
+.settings-actions button { padding:0 13px }
+.settings-actions .primary { flex:1 }
+@media(max-width:530px) {
+  .controls button { width:44px; min-height:44px; padding:0 }
+  .controls span { display:none }
+}
+@media(max-height:760px) {
+  main { padding:24px 0 }
+  .app { padding-block:16px }
+  .goal-form,.goal { margin-top:22px }
+  svg.dial { width:min(200px,54cqi,25vh) }
+}
