@@ -1,4 +1,4 @@
-# Focus Tab v1.2.0
+  # Focus Tab v1.2.0
 
 Focus Tab is a minimalist Chrome extension that transforms your default new tab into a personalized productivity dashboard, helping you stay focused, manage daily tasks and organize your workflow.
 
