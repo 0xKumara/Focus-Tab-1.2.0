@@ -48,5 +48,9 @@ Focus Tab is a minimalist Chrome extension that transforms your default new tab 
 - Automatic synchronization across open tabs within the same Chrome profile.
 
 - Retains tasks, preferences and timer sessions after browser restarts.
+<<<<<<< HEAD
 
 - No account registration, external database or backend server required.
+=======
+- No account registration, external database or backend server required.
+>>>>>>> 7ae07366ef16182ae6f4047180708c79c2555638
