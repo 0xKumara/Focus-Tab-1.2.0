@@ -35,14 +35,22 @@ Focus Tab is a minimalist Chrome extension that transforms your default new tab 
 - Customizable display name.
 - Responsive and distraction-free dashboard.
 
+
 ### 🔗 Quick Links
 - Save up to five frequently visited websites.
 - Add and remove custom website shortcuts.
 - Access your favorite websites directly from the dashboard.
 - Toggle shortcut visibility through settings.
 
+
 ### 💾 Data Persistence and Privacy
 - Local data storage using the Chrome Storage API.
 - Automatic synchronization across open tabs within the same Chrome profile.
+
 - Retains tasks, preferences and timer sessions after browser restarts.
+<<<<<<< HEAD
+
 - No account registration, external database or backend server required.
+=======
+- No account registration, external database or backend server required.
+>>>>>>> 7ae07366ef16182ae6f4047180708c79c2555638
